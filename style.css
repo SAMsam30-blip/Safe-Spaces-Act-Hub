@@ -1,0 +1,1204 @@
+/* --- GLOBAL RESET & FONTS --- */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+:root {
+    --violet: #6a0dad;
+    --orange: #ff8c00;
+    --soft-violet: #f8f0ff;
+    --soft-orange: #fff8f0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #ffffff;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- THEME COLORS & LAYOUT --- */
+.bg-violet { background-color: var(--soft-violet); }
+.bg-orange { background-color: var(--soft-orange); }
+
+.full-screen-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 0;
+}
+
+.container {
+    padding: 0 10%;
+    width: 100%;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* --- STICKY NAVIGATION --- */
+.nav-bar {
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 12px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-image { width: 50px; height: 50px; }
+
+.logo-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--violet);
+}
+
+.logo-subtitle {
+    font-size: 0.75rem;
+    color: var(--orange);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* Nav Links */
+#nav-links {
+    display: flex;
+    list-style: none;
+}
+
+#nav-links li { margin-left: 20px; }
+
+#nav-links li a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+#nav-links li a:hover, #nav-links li a.active {
+    color: var(--orange);
+    border-bottom: 2px solid var(--orange);
+}
+
+/* --- HERO SECTION --- */
+.hero-flex {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.header-text { flex: 1.2; }
+
+.badge {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.header-text h1 {
+    font-size: 3.5rem;
+    color: var(--violet);
+    line-height: 1.1;
+}
+
+.alias-title {
+    font-size: 1.8rem;
+    color: var(--orange);
+    margin-bottom: 20px;
+}
+
+.key-highlight {
+    padding: 20px;
+    border-left: 5px solid var(--orange);
+    background: rgba(255, 140, 0, 0.05);
+    margin: 25px 0;
+}
+
+.cta-group { display: flex; gap: 15px; }
+
+.cta-button {
+    background: var(--violet);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.cta-outline {
+    padding: 12px 30px;
+    border: 2px solid var(--violet);
+    color: var(--violet);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cta-button:hover { background: var(--orange); transform: translateY(-2px); }
+
+/* --- IMAGE STYLES --- */
+.header-image { flex: 1; position: relative; }
+
+.image-frame {
+    background: #fff;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.image-frame img { width: 100%; border-radius: 10px; }
+
+.floating-card {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid var(--orange);
+}
+
+/* --- POSTER GRID --- */
+/* --- UNIVERSAL RESPONSIVE POSTER GRID --- */
+.poster-grid {
+    display: grid;
+    /* This allows the grid to decide how many columns fit based on space, 
+       ensuring they never get too squished or too huge. */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+    gap: 20px;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.poster-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Keeps cards same height in a row */
+}
+
+.poster-img-container {
+    width: 100%;
+    /* Use aspect-ratio to keep the "poster" shape consistent on all devices */
+    aspect-ratio: 3 / 4; 
+    background: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.poster-img-container img {
+    width: 100%;
+    height: 100%;
+    /* This is the secret: it keeps the image's original ratio 
+       inside the 'sticky' 3:4 box without stretching it. */
+    object-fit: contain; 
+    border-radius: 5px;
+}
+
+.poster-caption {
+    padding: 15px;
+    text-align: center;
+    background: #fff;
+    flex-grow: 1; /* Ensures text area expands to fill card */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* --- SMART TABLET/MOBILE TWEAKS --- */
+@media (max-width: 1200px) {
+    /* For tablets, we force a 2x2 or 3x1 look if 4 is too crowded */
+    .poster-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    /* On tiny phones, we ensure the image doesn't get too tall */
+    .poster-img-container {
+        height: 350px; 
+    }
+    .poster-caption h3 {
+        font-size: 1rem;
+    }
+}
+/* --- MODAL --- */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 450px;
+}
+
+/* --- FOOTER --- */
+footer {
+    background: #222;
+    color: #fff;
+    padding: 60px 10% 20px;
+}
+
+.footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+    font-size: 0.8rem;
+}
+/* --- ANIMATION KEYFRAMES --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* --- ANIMATION CLASSES --- */
+.reveal {
+    opacity: 0; /* Hidden by default */
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    animation: fadeInUp 0.8s forwards;
+}
+
+/* Staggered delay for grid items */
+.milestone-item:nth-child(1) { animation-delay: 0.1s; }
+.milestone-item:nth-child(2) { animation-delay: 0.3s; }
+.milestone-item:nth-child(3) { animation-delay: 0.5s; }
+
+/* Pulse effect for the landscape poster to draw attention */
+.landscape-container:hover {
+    transform: scale(1.01);
+    transition: transform 0.4s ease;
+}
+
+/* Smooth underline for titles */
+.sub-title::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 4px;
+    background: var(--orange);
+    transition: width 0.5s ease;
+    margin: 10px auto;
+}
+
+.reveal.active .sub-title::after {
+    width: 100px;
+}
+
+/* --- FORMAL HUB WRAPPER --- */
+.main-wrapper { 
+    padding: 80px 0; 
+    background-color: #f8f0ff; /* Soft violet background to contrast the white box */
+    min-height: 100vh;
+}
+
+/* --- THE CENTRAL HUB CONTAINER --- */
+.hub-container {
+    background: #ffffff;
+    border: 1px solid #d1d1d1;
+    border-radius: 8px; /* Formal sharp-rounded corners */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+    max-width: 1700px;
+    margin: 0 auto;
+}
+
+/* --- LANDSCAPE HEADER --- */
+.landscape-img {
+    width: 100%;
+    /* Reduced height to keep text visible on the same screen */
+    height: 380px; 
+    display: block;
+    /* Adjust 'center' to 'top' if you want to see more of the speech bubbles */
+    object-fit: cover;
+    object-position: center; 
+}
+
+.landscape-hero {
+    width: 100%;
+    position: relative;
+    border-bottom: 5px solid #ff8c00;
+    /* Prevents the image from overflowing the rounded corners of the hub */
+    overflow: hidden; 
+}
+
+.landscape-overlay-text {
+    background: #6a0dad; /* Formal violet */
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* --- CONTENT SPACING --- */
+.hub-content { 
+    padding: 60px 8%; 
+}
+
+.section-heading {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    border-bottom: 2px solid #6a0dad;
+    padding-bottom: 8px;
+    margin: 40px 0 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.formal-summary {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #333;
+    text-align: justify;
+}
+
+.formal-line {
+    width: 50px;
+    height: 3px;
+    background: #ff8c00;
+    margin: 25px 0;
+}
+
+/* --- I. JURISDICTIONAL TABLE --- */
+.scope-table { 
+    border: 1px solid #eee; 
+    margin-top: 20px; 
+}
+
+.scope-row { 
+    display: flex; 
+    border-bottom: 1px solid #eee; 
+}
+
+.scope-row:last-child { 
+    border-bottom: none; 
+}
+
+.scope-label {
+    flex: 1;
+    background: #fcfcfc;
+    padding: 20px;
+    font-weight: 700;
+    color: #6a0dad;
+    border-right: 1px solid #eee;
+}
+
+.scope-detail { 
+    flex: 2.5; 
+    padding: 20px; 
+    font-size: 0.95rem; 
+}
+
+/* --- II. TIMELINE --- */
+.milestone-timeline { 
+    border-left: 2px solid #eee; 
+    padding-left: 30px; 
+    margin-top: 20px; 
+}
+
+.timeline-point { 
+    margin-bottom: 25px; 
+    position: relative; 
+}
+
+.timeline-point::before {
+    content: '';
+    position: absolute;
+    left: -36px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    background: #6a0dad;
+    border-radius: 50%;
+}
+
+.date-stamp { 
+    font-weight: 800; 
+    color: #ff8c00; 
+    display: block; 
+    font-size: 0.9rem; 
+}
+
+/* --- III. LEGAL CARDS --- */
+.legal-card-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 20px; 
+}
+
+.legal-info-card { 
+    border: 1px solid #eee; 
+    padding: 25px; 
+    border-top: 4px solid #6a0dad; 
+}
+
+.legal-info-card h4 { 
+    font-size: 1.1rem; 
+    margin-bottom: 10px; 
+    color: #2c3e50; 
+}
+
+/* --- IV. BULLET GRID --- */
+.bullet-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 20px; 
+}
+
+.bullet-item { 
+    font-size: 0.95rem; 
+    padding-left: 15px; 
+    border-left: 3px solid #ff8c00; 
+}
+
+
+.reveal { 
+    opacity: 1; 
+    visibility: visible; 
+    transition: opacity 0.8s ease-in-out;
+}
+.bullet-list-formal {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.bullet-list-formal li {
+    font-size: 0.9rem;
+    color: #555;
+    padding: 8px 0;
+    border-bottom: 1px solid #f9f9f9;
+    position: relative;
+    padding-left: 15px;
+}
+
+.bullet-list-formal li::before {
+    content: "•";
+    color: #ff8c00;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.bullet-list-formal li:last-child {
+    border-bottom: none;
+}
+/* --- GRID LAYOUTS --- */
+.acts-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.poster-display-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 containers for posters */
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.poster-item {
+    background: #fff;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.poster-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.poster-item:hover {
+    transform: scale(1.05);
+    border-color: #6a0dad;
+}
+
+/* --- ANIMATION LOGIC --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggering the 4 Act Cards */
+.act-card:nth-child(1) { transition-delay: 0.1s; }
+.act-card:nth-child(2) { transition-delay: 0.2s; }
+.act-card:nth-child(3) { transition-delay: 0.3s; }
+.act-card:nth-child(4) { transition-delay: 0.4s; }
+
+/* Staggering the 4 Poster Items */
+.poster-item:nth-child(1) { transition-delay: 0.1s; }
+.poster-item:nth-child(2) { transition-delay: 0.2s; }
+.poster-item:nth-child(3) { transition-delay: 0.3s; }
+.poster-item:nth-child(4) { transition-delay: 0.4s; }
+
+/* --- THEME COLORS --- */
+:root {
+    --violet: #6a0dad;
+    --orange: #ff8c00;
+    --white: #ffffff;
+    --light-violet: #f8f0ff;
+}
+
+/* --- MAIN WRAPPER --- */
+.main-wrapper.bg-violet {
+    background-color: var(--light-violet); /* Soft violet background */
+    padding: 60px 0;
+}
+
+/* --- HUB CONTAINER --- */
+.hub-container {
+    background: var(--white);
+    border-top: 5px solid var(--violet); /* Violet accent at top */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(106, 13, 173, 0.1);
+}
+
+/* --- TEXT COLORS --- */
+.sub-title {
+    color: var(--violet);
+    font-weight: 800;
+}
+
+.lead-text-formal {
+    color: #444;
+}
+
+
+
+/* --- ACT CARDS (The 4 Containers) --- */
+/* --- SIMPLIFIED ACT CARDS --- */
+.act-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    /* Removed the orange left border */
+    border: 1px solid #f0f0f0; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+}
+
+.act-card:hover {
+    box-shadow: 0 8px 25px rgba(106, 13, 173, 0.1);
+    border-color: #e0e0e0;
+}
+
+/* --- SIMPLE MINIMAL LISTS --- */
+.act-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.act-list li {
+    position: relative;
+    padding-left: 18px; /* Reduced padding for a tighter look */
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Simple Dot Bullet */
+.act-list li::before {
+    content: "•"; /* A simple standard bullet */
+    position: absolute;
+    left: 0;
+    color: var(--violet); /* Themed violet bullet */
+    font-size: 1.2rem;
+    line-height: 1;
+    top: 0;
+}
+
+/* --- POSTER SECTION --- */
+/* --- POSTER GALLERY SECTION --- */
+.poster-gallery-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.poster-gallery-section .section-heading {
+    /* Changed to your theme violet */
+    color: var(--violet) !important; 
+    border-bottom: 2px solid var(--orange);
+    display: inline-block; /* Keeps the underline tight to the text */
+    margin-bottom: 40px;
+    padding-bottom: 10px;
+}
+
+.poster-item {
+    background: var(--white);
+    border: 2px solid transparent; /* Cleaner initial state */
+    border-radius: 12px;
+    padding: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.poster-item:hover {
+    /* Glows orange on hover as requested */
+    border-color: var(--orange); 
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(106, 13, 173, 0.15);
+}
+
+.poster-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+/* Main Information Wrapper */
+.main-info-box {
+    background: rgba(255, 255, 255, 0.05); /* Very subtle overlay */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+/* Secondary Wrapper Variant (for Orange section) */
+.main-info-box.dark-text {
+    background: rgba(255, 255, 255, 0.95); /* Opaque white for better contrast */
+    color: #333;
+    border: none;
+}
+
+.main-info-box.dark-text .sub-title {
+    color: #ff8c00;
+}
+
+/* List Styling */
+.formal-list {
+    margin-top: 15px;
+    list-style: none;
+    padding-left: 0;
+}
+
+.formal-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.formal-list li:last-child {
+    border-bottom: none;
+}
+
+/* Inset Boxes for extra detail */
+.info-inset {
+    background: #f4f4f4;
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 5px solid #ff8c00;
+}
+
+.statutory-box {
+    background: #fff5e6;
+    color: #d35400;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #ff8c00;
+}
+
+/* Heading Typography */
+.section-heading {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+/* Main Wrapper Container for a Formal Appeal */
+.main-info-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 60px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(12px);
+}
+
+/* Opaque Variant for Orange Sections to ensure high readability */
+.main-info-box.dark-text {
+    background: rgba(255, 255, 255, 0.98);
+    color: #2c3e50;
+    border: none;
+}
+
+/* List Formatting */
+.formal-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.formal-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    line-height: 1.6;
+}
+
+.bg-violet .formal-list li {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Inset Information Box */
+.info-inset {
+    background: #fdfdfd;
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 6px solid #ff8c00;
+}
+
+/* Agency Grid Layout */
+.agency-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.agency-card {
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .agency-grid {
+        flex-direction: column;
+    }
+}
+/* --- Institutional Design Framework --- */
+
+/* Align-center for the row to keep image and card level */
+.align-center {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* The Main Wrapper Box (Formal Document Style) */
+.institutional-card {
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 4px; /* Minimalist corner for professional look */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    color: #2c3e50;
+    text-align: left;
+}
+
+.document-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #4b0082;
+    margin-bottom: 5px;
+    letter-spacing: -0.5px;
+}
+
+.header-line {
+    width: 60px;
+    height: 5px;
+    background: #4b0082;
+    margin-bottom: 30px;
+}
+
+.formal-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* Citation List */
+.citation-list {
+    list-style: none;
+    padding: 0;
+}
+
+.citation-list li {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.citation-list li:last-child {
+    border-bottom: none;
+}
+
+.citation-list li strong {
+    display: block;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.citation-list li span {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Agency Columns */
+.agency-flex-container {
+    display: flex;
+    gap: 40px;
+}
+
+.agency-column {
+    flex: 1;
+}
+
+.column-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #ff8c00;
+    font-weight: 700;
+}
+
+.bullet-list {
+    list-style: none;
+    padding: 0;
+}
+
+.bullet-list li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.bullet-list li::before {
+    content: "•";
+    color: #ff8c00;
+    font-weight: bold;
+    display: inline-block; 
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* Image styling (Clean, no border/container) */
+.pure-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.reference-footer {
+    margin-top: 30px;
+    font-size: 0.85rem;
+    color: #999;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+/* --- High-Density Formal Layout --- */
+
+.institutional-card {
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 4px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    color: #333;
+}
+
+/* Procedure Grid to fill horizontal space */
+.procedure-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.procedure-item {
+    background: #f9f9f9;
+    padding: 15px;
+    border-top: 3px solid #4b0082;
+}
+
+.small-heading {
+    font-size: 1rem;
+    color: #4b0082;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+/* Penalty Columns for a full-page feel */
+.penalty-columns {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.p-column {
+    flex: 1;
+}
+
+.tier-box {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 20px;
+    height: 100%;
+}
+
+.penalty-entry {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.penalty-entry:last-child { border-bottom: none; }
+
+.column-title {
+    font-size: 1.2rem;
+    color: #ff8c00;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ff8c00;
+    padding-bottom: 5px;
+}
+
+/* Image behavior */
+.pure-image {
+    max-width: 110%; /* Slightly larger to fill space */
+    margin-left: -5%; /* Offset to break symmetry */
+    height: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .procedure-grid, .penalty-columns {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+    .pure-image {
+        margin-left: 0;
+        max-width: 100%;
+        margin-top: 30px;
+    }
+}
+/* --- Author Page Refinements --- */
+
+/* Fix for the Gallery Grid to fill space */
+.author-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-item .pure-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item .pure-image:hover {
+    transform: scale(1.02);
+}
+
+/* Ensure the document box expands but doesn't overflow */
+.institutional-card {
+    height: auto;
+    overflow: visible; /* Allows content to breathe */
+    padding: 60px;
+    background: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* Row alignment fix for visual appeal */
+.align-center {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Emergency Responsive Fix */
+@media (max-width: 768px) {
+    .author-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    .institutional-card {
+        padding: 30px;
+    }
+}
+/* --- Optimized Report & Penalties Layout --- */
+
+.full-screen-section {
+    min-height: 100vh;
+    height: auto; /* Crucial: allows section to grow with content */
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+}
+
+.institutional-card {
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    margin-bottom: 40px; /* Space before footer */
+}
+
+/* Dashboard Grid for Penalties */
+.penalty-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.tier-box {
+    background: #ffffff;
+    border: 1px solid #eee;
+    padding: 25px;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.penalty-entry {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.penalty-entry:last-child {
+    border-bottom: none;
+}
+
+.column-title {
+    font-size: 1.3rem;
+    color: var(--orange);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--orange);
+    display: inline-block;
+}
+
+/* Legal Prescription Box integrated into the card */
+.prescription-footer-box {
+    margin-top: 30px;
+    background: #fff8f0;
+    border: 1px solid var(--orange);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Mobile Fix */
+@media (max-width: 992px) {
+    .penalty-dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- MOBILE RESPONSIVE --- */
+.menu-icon { display: none; font-size: 28px; cursor: pointer; color: var(--violet); }
+
+@media (max-width: 1024px) {
+    .menu-icon { display: block; }
+
+    #nav-links {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 260px;
+        height: 100vh;
+        background: #fff;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        transition: 0.4s;
+        box-shadow: -10px 0 20px rgba(0,0,0,0.1);
+    }
+
+    #nav-links.show { right: 0; }
+    #nav-links li { margin: 20px 0; }
+
+    .hero-flex { flex-direction: column-reverse; text-align: center; }
+    .header-text h1 { font-size: 2.5rem; }
+    .cta-group { justify-content: center; }
+}
